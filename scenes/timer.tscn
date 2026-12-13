@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://4i31ohpka6mc"]
+
+[ext_resource type="FontFile" uid="uid://deboi28ohk5mi" path="res://assets/fonts/PixelOperator8.ttf" id="1_5lxq6"]
+[ext_resource type="Texture2D" uid="uid://duiepkoh7qs1m" path="res://assets/sprites/time clock.png" id="2_5lxq6"]
+
+[node name="Timer" type="Control" unique_id=1041717106]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="." unique_id=1010985108]
+layout_mode = 0
+offset_left = 29.0
+offset_top = -14.0
+offset_right = 69.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("1_5lxq6")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=644327005]
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("2_5lxq6")
+region_enabled = true
+region_rect = Rect2(227, 177, 579, 665)

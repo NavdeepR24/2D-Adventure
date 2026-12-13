@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bhbgcujmr42yh"]
+
+[ext_resource type="FontFile" uid="uid://deboi28ohk5mi" path="res://assets/fonts/PixelOperator8.ttf" id="1_bak1h"]
+[ext_resource type="Texture2D" uid="uid://fr2ifjhcxxcu" path="res://assets/sprites/coin.png" id="2_plgac"]
+
+[node name="Score" type="Control" unique_id=1041717106]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="." unique_id=1010985108]
+layout_mode = 0
+offset_left = 29.0
+offset_top = -14.0
+offset_right = 69.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("1_bak1h")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=644327005]
+scale = Vector2(3, 3)
+texture = ExtResource("2_plgac")
+region_enabled = true
+region_rect = Rect2(0, 0, 16, 16)

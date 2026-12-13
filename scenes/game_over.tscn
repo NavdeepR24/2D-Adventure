@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://cxuefasp03r7u"]
+
+[ext_resource type="Script" uid="uid://b3ip3mwj84js1" path="res://scripts/game_over.gd" id="1_tbwuq"]
+[ext_resource type="FontFile" uid="uid://deboi28ohk5mi" path="res://assets/fonts/PixelOperator8.ttf" id="1_wqhvx"]
+[ext_resource type="Texture2D" uid="uid://dnlxite7n7yec" path="res://assets/sprites/background/sky.png" id="2_tbwuq"]
+
+[node name="GameOver" type="Control" unique_id=613716102]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 160.0
+offset_top = 92.0
+offset_right = 200.0
+offset_bottom = 132.0
+script = ExtResource("1_tbwuq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1845332898]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=444229319]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -67.0
+offset_top = -22.0
+offset_right = 67.0
+offset_bottom = 22.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=243833614]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wqhvx")
+text = "Game Over!"
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer" unique_id=1761739537]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("1_wqhvx")
+text = "Retry"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=6809759]
+texture = ExtResource("2_tbwuq")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1629687813]
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/Button" to="." method="_on_button_pressed"]

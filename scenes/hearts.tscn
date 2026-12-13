@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://wlo1xrcbmv2o"]
+
+[ext_resource type="FontFile" uid="uid://deboi28ohk5mi" path="res://assets/fonts/PixelOperator8.ttf" id="1_14ev0"]
+[ext_resource type="Texture2D" uid="uid://cbwl6dq03bcjy" path="res://assets/sprites/hearts.png" id="2_14ev0"]
+
+[node name="Hearts" type="Control" unique_id=1041717106]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Label" type="Label" parent="." unique_id=1010985108]
+layout_mode = 0
+offset_left = 29.0
+offset_top = -14.0
+offset_right = 69.0
+offset_bottom = 18.0
+theme_override_fonts/font = ExtResource("1_14ev0")
+theme_override_font_sizes/font_size = 32
+text = "0"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=644327005]
+scale = Vector2(0.09, 0.09)
+texture = ExtResource("2_14ev0")
+region_enabled = true
+region_rect = Rect2(178, 174, 650, 567)
