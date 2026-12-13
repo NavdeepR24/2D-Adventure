@@ -1,17 +1,111 @@
 extends CharacterBody2D
 
 
-const SPEED = 100.0
-const JUMP_VELOCITY = -350.0
+var speed = 130.0
+var jump_speed = -300.0
 var took_damage = false
 var can_move = true
-var jump_count = 0
+var acc = 7
+var deacc: int = acc * 3
+var gravity: int = speed * 5
+var down_gravity_factor: float = 2
+var double_jump = false
 
+
+@onready var jump_buffer_timer: Timer = $JumpBufferTimer
+@onready var coyote_timer: Timer = $CoyoteTimer
 @onready var hurtsound: AudioStreamPlayer2D = $hurtsound
 @onready var jumpsound: AudioStreamPlayer2D = $jumpsound
-@onready var animated_sprite_2d: AnimatedSprite2D = $AnimatedSprite2D
+@onready var animations: AnimatedSprite2D = $AnimatedSprite2D
 @onready var game_manager: Node = %GameManager
 
+enum State{Idle, Run, Jump, Down}
+var state: State = State.Idle
+
+
+func _physics_process(delta: float) -> void:
+	collision_check_with_spikes()
+	handle_input()
+	update_movement(delta)
+	update_states()
+	update_animation()
+	move_and_slide()
+
+func collision_check_with_spikes():
+	for i in get_slide_collision_count():
+		var collision = get_slide_collision(i)
+		
+		if collision.get_collider().name == "TileMapSpikes":
+			if took_damage == false:
+				hurtsound.play()
+				game_manager.update_player_health(-1)
+				respawn()
+	
+
+func handle_input():
+	if Input.is_action_just_pressed("Jump") and (is_on_floor() or not double_jump):
+		jump_buffer_timer.start()
+		
+	var direction := Input.get_axis("left", "right")
+	if direction: velocity.x = move_toward(velocity.x, direction * speed, acc)
+	else: velocity.x = move_toward(velocity.x, 0, deacc)
+
+
+func update_movement(delta) -> void:
+	
+	if is_on_floor():
+		double_jump = false
+	elif Input.is_action_just_pressed("Jump") and coyote_timer.time_left <= 0 and not double_jump:
+		velocity.y = jump_speed
+		double_jump = true
+		jump_buffer_timer.stop()
+		state = State.Jump
+	
+	if (is_on_floor() || coyote_timer.time_left > 0) && jump_buffer_timer.time_left > 0:
+		velocity.y = jump_speed
+		jump_buffer_timer.stop()
+		coyote_timer.stop()
+		state = State.Jump
+		
+	if state == State.Jump:
+		velocity.y += gravity * delta
+	else:
+		velocity.y += down_gravity_factor * gravity * delta
+
+
+func update_states() -> void:
+	match state:
+		State.Idle when velocity.x != 0:
+			change_state(State.Run)
+			
+		State.Run:
+			if velocity.x == 0: change_state(State.Idle)
+			if !is_on_floor() && velocity.y > 0:
+				change_state(State.Down)
+				coyote_timer.start()
+				
+		State.Jump when velocity.y > 0:
+			change_state(State.Down)
+		
+		State.Down when is_on_floor():
+			if velocity.x == 0: change_state(State.Idle)
+			else: change_state(State.Run)
+		
+	
+func update_animation() -> void:
+	if velocity.x != 0:
+		animations.scale.x = sign(velocity.x)
+		
+	match state:
+		State.Idle: animations.play("Idle")
+		State.Run: animations.play("Run")
+		State.Jump: animations.play("Jump")
+		State.Down: animations.play("Down")
+
+
+func change_state(new_state: State) -> void:
+	state = new_state
+	
 func bounce_after_stomp():
 	velocity.y = -250
 
@@ -30,54 +124,3 @@ func respawn():
 	await get_tree().create_timer(0.5).timeout
 	
 	took_damage = false
-
-func _physics_process(delta: float) -> void:
-	# Add the gravity.
-	if not is_on_floor():
-		velocity += get_gravity() * delta
-	else:
-		jump_count = 0
-	
-	# collision checking (for the spikes that - are they tuching the player	
-	for i in get_slide_collision_count():
-		var collision = get_slide_collision(i)
-		
-		if collision.get_collider().name == "TileMapSpikes":
-			if took_damage == false:
-				hurtsound.play()
-				game_manager.update_player_health(-1)
-				respawn() # respawn the player
-
-	# Handle jump.
-	if Input.is_action_just_pressed("Jump") and jump_count < 2:
-		jumpsound.play()
-		jump_count += 1
-		velocity.y = JUMP_VELOCITY
-
-	# Get the input direction and handle the movement/deceleration.
-	# As good practice, you should replace UI actions with custom gameplay actions.
-	var direction := Input.get_axis("left", "right")
-	
-	if direction > 0:
-		animated_sprite_2d.scale.x = 1
-	elif direction < 0:
-		animated_sprite_2d.scale.x = -1
-		
-	if is_on_floor():
-		if direction == 0:
-			animated_sprite_2d.animation = "Idle"
-		else:
-			animated_sprite_2d.animation = "Run"
-	else:
-		animated_sprite_2d.animation = "Jump"
-		
-	
-	if can_move == false:
-		return
-	else:
-		if direction:
-			velocity.x = direction * SPEED
-		else:
-			velocity.x = move_toward(velocity.x, 0, SPEED)
-
-	move_and_slide()
