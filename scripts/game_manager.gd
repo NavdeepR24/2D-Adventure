@@ -34,7 +34,7 @@ func game_over():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	timer.text = str(int(leveltimer.time_left))
-	if GameState.player_health == 0:
+	if GameState.player_health <= 0:
 		game_over()
 
 
