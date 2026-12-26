@@ -10,8 +10,10 @@ var deacc: int = acc * 3
 var gravity: int = speed * 5
 var down_gravity_factor: float = 2
 var double_jump = false
+var shake_strength := 0.0
+const SHAKE_DECAY = 23.0
 
-
+@onready var camera: Camera2D = $Camera2D
 @onready var jump_buffer_timer: Timer = $JumpBufferTimer
 @onready var coyote_timer: Timer = $CoyoteTimer
 @onready var hurtsound: AudioStreamPlayer2D = $hurtsound
@@ -22,14 +24,28 @@ var double_jump = false
 enum State{Idle, Run, Jump, Down}
 var state: State = State.Idle
 
+func add_shake(amount: float):
+	shake_strength = max(shake_strength, amount)
+
+func _process(delta):
+	if shake_strength > 0.0:
+		shake_strength = move_toward(shake_strength, 0.0, SHAKE_DECAY * delta)
+		camera.offset = Vector2(randf_range(-1, 1), randf_range(-1, 1)) * shake_strength
+
 
 func _physics_process(delta: float) -> void:
+	if not can_move:
+		return
 	collision_check_with_spikes()
 	handle_input()
 	update_movement(delta)
 	update_states()
 	update_animation()
+	var was_on_floor := is_on_floor()
+	var impact := velocity.y
 	move_and_slide()
+	if is_on_floor() and not was_on_floor:
+		add_shake(clamp((impact - 120.0) / 100.0, 0.0, 4.0))
 
 func collision_check_with_spikes():
 	for i in get_slide_collision_count():
@@ -119,8 +135,10 @@ func respawn():
 	await get_tree().create_timer(0.5).timeout # to get delay
 	
 	self.global_position = Vector2(121, 56.0)
+	reset_physics_interpolation()
 	self.visible = true
 	can_move = true
+	velocity = Vector2.ZERO  # new line
 	await get_tree().create_timer(0.5).timeout
 	
 	took_damage = false

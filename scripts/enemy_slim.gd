@@ -10,7 +10,7 @@ var direction = 1
 
 var is_dead = false
 		
-func _process(delta: float) -> void:
+func _physics_process(delta: float) -> void:
 	if ray_cast_left.is_colliding():
 		animated_sprite_2d.flip_h = false
 		direction = 1

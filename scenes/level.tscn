@@ -211,7 +211,7 @@ limit_left = 20
 limit_bottom = 145
 limit_smoothed = true
 position_smoothing_enabled = true
-position_smoothing_speed = 20.0
+position_smoothing_speed = 8.0
 
 [node name="TileMap" type="TileMap" parent="." unique_id=279099733]
 tile_set = SubResource("TileSet_a8ux0")
