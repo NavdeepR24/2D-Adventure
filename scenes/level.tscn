@@ -16,6 +16,7 @@
 [ext_resource type="PackedScene" uid="uid://wlo1xrcbmv2o" path="res://scenes/hearts.tscn" id="16_82cfe"]
 [ext_resource type="PackedScene" uid="uid://bhbgcujmr42yh" path="res://scenes/score.tscn" id="17_gunhw"]
 [ext_resource type="PackedScene" uid="uid://4i31ohpka6mc" path="res://scenes/timer.tscn" id="18_8gofh"]
+[ext_resource type="PackedScene" uid="uid://dkw35qbtpo227" path="res://scenes/touch_control.tscn" id="18_82cfe"]
 [ext_resource type="PackedScene" uid="uid://dnafm0gemd6ch" path="res://scenes/checkpoint.tscn" id="20_8gofh"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_w8frs"]
@@ -202,7 +203,7 @@ unique_name_in_owner = true
 script = ExtResource("1_gunhw")
 
 [node name="Player" parent="." unique_id=1000723118 instance=ExtResource("1_2q6dc")]
-position = Vector2(121, 56)
+position = Vector2(105, -12)
 
 [node name="Camera2D" type="Camera2D" parent="Player" unique_id=1756754435]
 position = Vector2(12, -36)
@@ -352,5 +353,13 @@ shape = SubResource("WorldBoundaryShape2D_4fqcy")
 
 [node name="EnemySlim" parent="Killzone" unique_id=1433196847 instance=ExtResource("13_64w2a")]
 position = Vector2(971, -163)
+
+[node name="Control" type="Control" parent="." unique_id=1970615587]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="touch_control" parent="Control" unique_id=360366453 instance=ExtResource("18_82cfe")]
 
 [connection signal="timeout" from="leveltimer" to="GameManager" method="_on_leveltimer_timeout"]

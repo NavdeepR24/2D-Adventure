@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://dkw35qbtpo227"]
+
+[ext_resource type="Script" uid="uid://86v4kbycdivp" path="res://scripts/touch_control.gd" id="1_jvlc0"]
+[ext_resource type="Texture2D" uid="uid://ptcg7td7c5dr" path="res://assets/touch_control/btn_left.png" id="2_mjvr3"]
+[ext_resource type="Texture2D" uid="uid://8lqfsd8jhfb2" path="res://assets/touch_control/btn_right.png" id="3_c40j5"]
+[ext_resource type="Texture2D" uid="uid://ctjn8avxgskbf" path="res://assets/touch_control/btn_jump.png" id="4_v71yn"]
+
+[node name="touch_control" type="CanvasLayer" unique_id=360366453]
+script = ExtResource("1_jvlc0")
+
+[node name="left" type="TouchScreenButton" parent="." unique_id=1273586462]
+position = Vector2(20, 200)
+texture_normal = ExtResource("2_mjvr3")
+action = "left"
+
+[node name="right" type="TouchScreenButton" parent="." unique_id=1501191197]
+position = Vector2(80, 200)
+texture_normal = ExtResource("3_c40j5")
+action = "right"
+
+[node name="up" type="TouchScreenButton" parent="." unique_id=1289689714]
+position = Vector2(412, 200)
+texture_normal = ExtResource("4_v71yn")
+action = "Jump"
+
+[connection signal="pressed" from="left" to="." method="_on_left_pressed"]
+[connection signal="released" from="left" to="." method="_on_left_released"]
+[connection signal="pressed" from="right" to="." method="_on_right_pressed"]
+[connection signal="released" from="right" to="." method="_on_right_released"]
+[connection signal="pressed" from="up" to="." method="_on_up_pressed"]
+[connection signal="released" from="up" to="." method="_on_up_released"]
